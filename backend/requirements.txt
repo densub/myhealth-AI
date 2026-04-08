@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+openai
+httpx>=0.23.0,<0.28
+chromadb
+tiktoken
+pymupdf
+pytesseract
+tinydb
+python-dotenv

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+frontend/build/
+node_modules/
+records/
+timeline.json
+patient_data.json
+chroma_db/
+data/
+agent-transcripts/

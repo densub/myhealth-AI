@@ -1,0 +1,53 @@
+# Environment and secrets
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.secrets.json
+
+# Health records and app data
+records/
+timeline.json
+timeline*.json
+chroma_db/
+patient_data.json
+patient_data*.json
+data/*
+!data/.gitkeep
+uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Node / frontend
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+frontend/.env.production
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and editors
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+*.log

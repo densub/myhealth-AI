@@ -8,3 +8,13 @@ pymupdf
 pytesseract
 tinydb
 python-dotenv
+sqlmodel
+psycopg2-binary
+firebase-admin
+cryptography
+python-multipart
+sendgrid
+bleach
+alembic
+pytest
+pytest-asyncio

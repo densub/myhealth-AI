@@ -26,11 +26,11 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.018) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15), transparent 70%);
-  opacity: 0.34;
+    linear-gradient(rgba(15, 23, 42, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.014) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12), transparent 72%);
+  opacity: 0.4;
 }
 
 .premium-card {
@@ -47,10 +47,10 @@ body {
 }
 
 .premium-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.88) 100%);
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
 }
 
 .page-header {
@@ -76,24 +76,25 @@ body {
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  padding: 0.4rem 0.8rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(52, 84, 209, 0.12);
-  background: rgba(52, 84, 209, 0.06);
+  border: 1px solid rgba(29, 78, 216, 0.14);
+  background: var(--accent-soft);
   color: var(--accent-deep);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .page-title {
   margin: 1rem 0 0;
+  font-family: var(--font-display, Georgia, serif);
   color: var(--text-strong);
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  font-size: clamp(2.05rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 .page-description {
@@ -111,19 +112,29 @@ body {
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.74);
-  color: #334155;
-  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   backdrop-filter: blur(12px);
 }
 
+/* Mobile: keep header controls usable without crowding */
+@media (max-width: 520px) {
+  .meta-chip {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+  }
+}
+
 .section-title {
+  font-family: var(--font-display, Georgia, serif);
   color: var(--text-strong);
   font-size: clamp(1.35rem, 3vw, 1.9rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
-  font-weight: 620;
+  font-weight: 600;
 }
 
 .section-copy {
@@ -142,4 +153,75 @@ body {
   .page-header-actions {
     justify-content: flex-end;
   }
+}
+
+.consent-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #e0e7ef 100%);
+}
+
+.consent-card {
+  max-width: 32rem;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-soft, #e2e8f0);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.consent-card h1 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin: 0 0 1rem;
+  color: var(--text-strong, #0f172a);
+}
+
+.consent-card .muted {
+  color: var(--text-muted, #64748b);
+  font-size: 0.9rem;
+}
+
+.consent-card .muted.small {
+  font-size: 0.82rem;
+}
+
+.consent-card .error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.consent-card .checkbox-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--text-strong, #0f172a);
+}
+
+.consent-card .primary-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: #1e3a8a;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+}
+
+.consent-card .primary-btn:hover:not(:disabled) {
+  background: #172554;
+}
+
+.consent-card .primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

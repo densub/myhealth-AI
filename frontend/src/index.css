@@ -1,16 +1,28 @@
 :root {
-  --app-bg: #f6f8fb;
-  --surface: rgba(255, 255, 255, 0.78);
+  --app-bg: #eef2f6;
+  --surface: rgba(255, 255, 255, 0.94);
   --surface-strong: #ffffff;
   --border-soft: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.12);
-  --text-strong: #0f172a;
-  --text-muted: #64748b;
-  --accent: #3454d1;
-  --accent-deep: #243c9b;
-  --trust: #0f9d8a;
-  --shadow-soft: 0 20px 60px rgba(15, 23, 42, 0.06);
-  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.11);
+  --text-strong: #0c1222;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  /* Primary: deep blue — widely associated with reliability in clinical contexts */
+  --accent: #1d4ed8;
+  --accent-deep: #1e3a8a;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  /* Secondary: teal — growth, safety, clinical “go” without alarm */
+  --trust: #0f766e;
+  --trust-soft: rgba(15, 118, 110, 0.12);
+  --shadow-soft: 0 22px 56px rgba(15, 23, 42, 0.07);
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.06);
+  --radius-lg: 1.25rem;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 * {
@@ -30,22 +42,23 @@ html {
 body {
   margin: 0;
   color: var(--text-strong);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background:
-    radial-gradient(circle at top center, rgba(52, 84, 209, 0.09), transparent 34%),
-    radial-gradient(circle at 12% 8%, rgba(15, 157, 138, 0.08), transparent 28%),
-    linear-gradient(180deg, #fbfcfe 0%, var(--app-bg) 42%, #f4f7fb 100%);
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(29, 78, 216, 0.09), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(15, 118, 110, 0.06), transparent 45%),
+    linear-gradient(180deg, #fbfcfd 0%, var(--app-bg) 48%, #e8edf3 100%);
 }
 
 ::selection {
-  background: rgba(52, 84, 209, 0.18);
+  background: rgba(29, 78, 216, 0.15);
+  color: var(--text-strong);
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
 }

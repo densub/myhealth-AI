@@ -8,6 +8,7 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
     "anatomogram": "^2.1.2",
+    "firebase": "^12.12.1",
     "framer-motion": "^12.35.2",
     "lucide-react": "^0.515.0",
     "react": "^19.1.0",
@@ -21,7 +22,14 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "emulators:auth": "firebase emulators:start --only auth,ui --project demo-myhealth"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router-dom$": "<rootDir>/node_modules/react-router-dom/dist/index.js",
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
+    }
   },
   "eslintConfig": {
     "extends": [
@@ -43,6 +51,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
+    "firebase-tools": "^14.0.0",
     "postcss": "^8.5.5",
     "tailwindcss": "^3.4.17"
   }

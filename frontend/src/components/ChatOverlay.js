@@ -174,7 +174,7 @@ export default function ChatOverlay({ open, onClose, event, areaContext, queryHa
                       key={prompt}
                       type="button"
                       onClick={() => setInputMessage(prompt)}
-                      className="rounded-full border border-slate-200 bg-white/88 px-3.5 py-2 text-xs font-medium text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                      className="rounded-full border border-slate-200 bg-white/88 px-3.5 py-2 text-xs font-medium text-slate-600 hover:border-blue-200 hover:bg-blue-50/80 hover:text-blue-900"
                     >
                       {prompt}
                     </button>
@@ -218,7 +218,7 @@ export default function ChatOverlay({ open, onClose, event, areaContext, queryHa
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
                 placeholder="Ask a question..."
-                className="flex-1 rounded-2xl border border-slate-200 bg-white/92 px-4 py-3 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex-1 rounded-2xl border border-slate-200 bg-white/92 px-4 py-3 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-700"
                 disabled={loading}
               />
               <button

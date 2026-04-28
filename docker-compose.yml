@@ -1,4 +1,16 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: myhealthai
+      POSTGRES_USER: myhealthai
+      POSTGRES_PASSWORD: myhealthai_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
   backend:
     build:
       context: .
@@ -6,13 +18,15 @@ services:
     env_file:
       - .env
     environment:
+      DATABASE_URL: postgresql+psycopg2://myhealthai:myhealthai_dev_password@postgres:5432/myhealthai
       TIMELINE_DB_PATH: /app/data/timeline.json
-      PATIENT_DB_PATH: /app/data/patient_data.json
       CHROMA_DB_PATH: /app/data/chroma_db
       RECORDS_DIR: /app/data/records
       CORS_ORIGINS: http://localhost:3000
     volumes:
       - ./data:/app/data
+    depends_on:
+      - postgres
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -28,3 +42,6 @@ services:
     ports:
       - "3000:80"
     restart: unless-stopped
+
+volumes:
+  postgres_data:

@@ -1,71 +1,181 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import ChatOverlay from './components/ChatOverlay';
-import HomePage from './pages/HomePage';
-import TimelinePage from './pages/TimelinePage';
-import DoctorsPage from './pages/DoctorsPage';
-import LocationsPage from './pages/LocationsPage';
-import CategoriesPage from './pages/CategoriesPage';
-import ImagingPage from './pages/ImagingPage';
-import ClinicWorkspacePage from './pages/ClinicWorkspacePage';
 import { ExperienceProvider } from './context/ExperienceContext';
+import { AuthProvider } from './context/AuthContext';
+import RequireAuth from './components/RequireAuth';
+import RequireRole, { homePathForRole } from './components/RequireRole';
+import { useAuth } from './context/AuthContext';
+import LandingPage from './pages/LandingPage';
+import ConsentForm from './pages/ConsentForm';
+import CaretakerDashboard from './pages/CaretakerDashboard';
+import ResidentFamilyHub from './pages/ResidentFamilyHub';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminHomePage from './pages/AdminHomePage';
+import AdminResidentPortal from './pages/AdminResidentPortal';
+import StaffDashboard from './pages/StaffDashboard';
+import PersonalRecordsPage from './pages/PersonalRecordsPage';
+import AdminPendingConsentPage from './pages/AdminPendingConsentPage';
+import AdminTeamPage from './pages/AdminTeamPage';
 import './App.css';
 
+function AppHomeRedirect() {
+  const { profile, loading, user } = useAuth();
+  if (loading || (user && !profile)) {
+    return (
+      <div className="flex justify-center py-24 text-sm text-slate-600">
+        Loading workspace…
+      </div>
+    );
+  }
+  return <Navigate to={homePathForRole(profile?.role || 'family')} replace />;
+}
+
 function AppShell() {
-  const [globalChatOpen, setGlobalChatOpen] = useState(false);
-  const location = useLocation();
-  const isClinicRoute = location.pathname.startsWith('/clinic');
-
   return (
-    <>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/timeline" element={<TimelinePage />} />
-          <Route path="/doctors" element={<DoctorsPage />} />
-          <Route path="/locations" element={<LocationsPage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="/imaging" element={<ImagingPage />} />
-          <Route path="/clinic" element={<ClinicWorkspacePage />} />
-        </Routes>
-      </Layout>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/consent/:token" element={<ConsentForm />} />
 
-      {!isClinicRoute && (
-        <>
-          <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.5, type: 'spring', stiffness: 260, damping: 20 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setGlobalChatOpen(true)}
-            className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-[26px] bg-slate-950 text-white shadow-[0_22px_50px_rgba(15,23,42,0.28)] transition-shadow hover:shadow-[0_28px_60px_rgba(15,23,42,0.34)]"
-            aria-label="Open health chat"
-          >
-            <MessageCircle className="w-6 h-6" />
-          </motion.button>
+      {/* Legacy personal / clinic URLs from the pre–senior-living shell */}
+      <Route
+        path="/app"
+        element={
+          <RequireAuth>
+            <AppHomeRedirect />
+          </RequireAuth>
+        }
+      />
+      <Route path="/clinic" element={<Navigate to="/app" replace />} />
+      <Route path="/clinic/*" element={<Navigate to="/app" replace />} />
+      <Route path="/app/timeline" element={<Navigate to="/app/records" replace />} />
+      <Route path="/app/upload" element={<Navigate to="/app/records" replace />} />
+      <Route path="/app/doctors" element={<Navigate to="/app/records" replace />} />
+      <Route path="/app/locations" element={<Navigate to="/app/records" replace />} />
+      <Route path="/app/categories" element={<Navigate to="/app/records" replace />} />
+      <Route path="/app/imaging" element={<Navigate to="/app/records" replace />} />
 
-          <ChatOverlay
-            open={globalChatOpen}
-            onClose={() => setGlobalChatOpen(false)}
-            areaContext={globalChatOpen ? undefined : null}
-          />
-        </>
-      )}
-    </>
+      <Route
+        path="/app/records"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['family']}>
+              <Layout>
+                <PersonalRecordsPage />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/family"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['family']}>
+              <Layout>
+                <CaretakerDashboard />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/family/:residentId"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['family']}>
+              <Layout>
+                <ResidentFamilyHub />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/staff"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['staff']}>
+              <Layout>
+                <StaffDashboard />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/admin"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['facility_admin']}>
+              <Layout>
+                <AdminHomePage />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/admin/residents"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['facility_admin']}>
+              <Layout>
+                <AdminDashboard />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/admin/residents/:residentId/*"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['facility_admin']}>
+              <Layout>
+                <AdminResidentPortal />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/admin/pending-consent"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['facility_admin']}>
+              <Layout>
+                <AdminPendingConsentPage />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/admin/team"
+        element={
+          <RequireAuth>
+            <RequireRole roles={['facility_admin']}>
+              <Layout>
+                <AdminTeamPage />
+              </Layout>
+            </RequireRole>
+          </RequireAuth>
+        }
+      />
+    </Routes>
   );
 }
 
 function App() {
   return (
-    <ExperienceProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </ExperienceProvider>
+    <AuthProvider>
+      <ExperienceProvider>
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </ExperienceProvider>
+    </AuthProvider>
   );
 }
 

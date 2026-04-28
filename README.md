@@ -19,6 +19,31 @@ Set at least:
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
+### 2. Create frontend env (Firebase)
+
+Create the CRA env file (this **must** live in `frontend/`):
+
+```bash
+cp frontend/.env.example frontend/.env.local
+```
+
+Then fill the Firebase values in `frontend/.env.local`.
+
+#### Create the Firebase project `myhealthAi`
+
+- In Firebase Console, create a new project named **`myhealthAi`**
+- Enable **Authentication → Sign-in method → Google**
+- In **Project settings → General → Your apps**, create a **Web app**
+- Copy the Firebase config values into `frontend/.env.local`:
+  - `REACT_APP_FIREBASE_API_KEY`
+  - `REACT_APP_FIREBASE_AUTH_DOMAIN`
+  - `REACT_APP_FIREBASE_PROJECT_ID`
+  - `REACT_APP_FIREBASE_STORAGE_BUCKET`
+  - `REACT_APP_FIREBASE_MESSAGING_SENDER_ID`
+  - `REACT_APP_FIREBASE_APP_ID`
+
+If you change any `REACT_APP_*` values, restart `npm start`.
+
 Optional backend settings:
 
 ```bash
@@ -71,6 +96,25 @@ cd frontend
 npm install
 npm start
 ```
+
+## MCP Server (optional)
+
+This repo includes a minimal MCP server layered on the backend (stdio JSON-RPC).
+
+Run:
+
+```bash
+python -m backend.mcp_server
+```
+
+It exposes a few tools:
+- `timeline.list`
+- `imaging.list`
+- `records.search`
+- `chat.global`
+- `clinic.summary`
+
+Most tools require a Firebase `id_token` when `AUTH_MODE=firebase`.
 
 ## Docker Launch
 

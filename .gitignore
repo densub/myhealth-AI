@@ -3,12 +3,19 @@
 .env.local
 .env.*
 !.env.example
+.envrc
+.envrc.local
 *.pem
 *.key
 *.crt
 *.p12
 *.pfx
 *.secrets.json
+*.local.json
+**/*serviceAccount*.json
+**/*service-account*.json
+**/*firebase*service*account*.json
+**/*credential*.json
 
 # Health records and app data
 records/
@@ -17,6 +24,9 @@ timeline*.json
 chroma_db/
 patient_data.json
 patient_data*.json
+*.sqlite
+*.sqlite3
+*.db
 data/*
 !data/.gitkeep
 uploads/
@@ -38,6 +48,8 @@ build/
 # Node / frontend
 frontend/node_modules/
 frontend/build/
+**/.firebase/
+firebase-debug.log
 frontend/.env.local
 frontend/.env.production
 npm-debug.log*
